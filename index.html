@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مندوی - بازار آنلاین</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+ 
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header (دکمه‌ها چپ / لوگو راست / سه‌خطک موبایل) -->
+    <header class="header">
+        <!-- چپ: دکمه‌های مینو (بی‌رنگ خاکستری) -->
+        <nav class="top-nav">
+            <button class="global-btn" onclick="navigateTo('home')"><i class="fas fa-home"></i> فروشگاه</button>
+            <button class="global-btn" onclick="navigateTo('categories')"><i class="fas fa-shapes"></i> دسته‌بندی</button>
+            <button class="global-btn" onclick="navigateTo('cart')"><i class="fas fa-shopping-bag"></i> سبد خرید</button>
+            <button class="global-btn" onclick="navigateTo('profile')"><i class="fas fa-user"></i> پروفایل</button>
+            <button class="global-btn" onclick="navigateTo('contact')"><i class="fas fa-envelope"></i> تماس با ما</button>
+        </nav>
+
+        <!-- راست: لوگو -->
+        <div class="logo">
+            <img src="https://play-lh.googleusercontent.com/wUu7B7Av3OCKElvQKrin4IeWgYCzR8D6EeaX7BOU6symZKpS5J77_iQN_Fgx6pMUqhxJOoV7rmpDcKZbTzgduw=w480-h960-rw" alt="لوگو">
+            <span class="logo-english">Mandawi</span>
+            <span class="logo-text"></span>
+        </div>
+
+        <!-- موبایل: سه‌خطک -->
+        <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <button class="global-btn" onclick="navigateTo('home')"><i class="fas fa-home"></i> فروشگاه</button>
+            <button class="global-btn" onclick="navigateTo('categories')"><i class="fas fa-shapes"></i> دسته‌بندی</button>
+            <button class="global-btn" onclick="navigateTo('cart')"><i class="fas fa-shopping-bag"></i> سبد خرید</button>
+            <button class="global-btn" onclick="navigateTo('profile')"><i class="fas fa-user"></i> پروفایل</button>
+            <button class="global-btn" onclick="navigateTo('contact')"><i class="fas fa-envelope"></i> تماس با ما</button>
+        </div>
+    </header>
+
+    <!-- Main Content (تمام‌صفحه) -->
+    <main class="main-content">
+        <!-- Home -->
+        <div id="home-page" class="page active">
+            <div class="create-ad-btn" onclick="showAddProduct()">
+                <i class="fas fa-plus"></i>
+                <span>درخواست فروش ایجاد کنید</span>
+            </div>
+
+            <h2 class="section-title">محصولات محبوب</h2>
+            <div class="products-grid" id="products-container"></div>
+
+            <h2 class="section-title">افراد پیشنهادی</h2>
+            <div class="people-grid" id="people-container"></div>
+        </div>
+
+        <!-- Categories -->
+        <div id="categories-page" class="page">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="جستجوی آگهی‌ها..." id="search-input">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            <h2 class="section-title">دسته‌بندی</h2>
+            <div class="category-list" id="category-list"></div>
+        </div>
+
+        <!-- Cart / Ads -->
+        <div id="cart-page" class="page">
+            <h2 class="section-title">آگهی‌های تازه</h2>
+            <div class="ads-container" id="ads-container"></div>
+        </div>
+
+        <!-- Profile -->
+        <div id="profile-page" class="page">
+            <div class="profile-container">
+                <div class="profile-header" onclick="showEditProfile()">
+                    <div class="profile-avatar-container">
+                        <div class="profile-avatar"><i class="fas fa-user"></i></div>
+                        <div class="profile-badge"><i class="fas fa-exclamation"></i></div>
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-name">سلام، فریدون</div>
+                        <div class="profile-email">janfaridoon936@gmail.com</div>
+                    </div>
+                    <i class="fas fa-chevron-left profile-arrow"></i>
+                </div>
+
+                <div class="profile-section">
+                    <div class="profile-section-title">حساب</div>
+                    <div class="profile-menu-item" onclick="showPage('favorites')">
+                        <i class="far fa-bookmark profile-menu-icon"></i>
+                        <span class="profile-menu-text">علاقه‌مندی‌ها</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                    <div class="profile-menu-item" onclick="showPage('history')">
+                        <i class="fas fa-history profile-menu-icon"></i>
+                        <span class="profile-menu-text">تاریخچه</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                    <div class="profile-menu-item" onclick="showLanguageModal()">
+                        <i class="fas fa-language profile-menu-icon"></i>
+                        <span class="profile-menu-text">زبان</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                    <div class="profile-menu-item" onclick="showPage('wishlist')">
+                        <i class="fas fa-heart profile-menu-icon"></i>
+                        <span class="profile-menu-text">لیست آرزوها</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                    <div class="profile-menu-item" onclick="showPage('addresses')">
+                        <i class="fas fa-map-marker-alt profile-menu-icon"></i>
+                        <span class="profile-menu-text">آدرس‌ها</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <div class="profile-section-title">مالی</div>
+                    <div class="profile-menu-item" onclick="showPage('payment')">
+                        <i class="far fa-credit-card profile-menu-icon"></i>
+                        <span class="profile-menu-text">پرداخت</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                    <div class="profile-menu-item" onclick="showPage('wallet')">
+                        <i class="fas fa-wallet profile-menu-icon"></i>
+                        <span class="profile-menu-text">کیف پول</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <div class="profile-section-title">شخصی‌سازی</div>
+                    <div class="profile-menu-item" onclick="showNotificationSettings()">
+                        <i class="far fa-bell profile-menu-icon"></i>
+                        <span class="profile-menu-text">اطلاعیه</span>
+                        <span class="profile-menu-value" id="notification-status">Off</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                    <div class="profile-menu-item" onclick="showPage('preferences')">
+                        <i class="far fa-eye profile-menu-icon"></i>
+                        <span class="profile-menu-text">ترجیحات</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <div class="profile-section-title">تنظیمات</div>
+                    <div class="profile-menu-item" onclick="showPage('location')">
+                        <i class="fas fa-map-pin profile-menu-icon"></i>
+                        <span class="profile-menu-text">موقعیت</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <div class="profile-section-title">کمک و پشتیبانی</div>
+                    <div class="profile-menu-item" onclick="showPage('help')">
+                        <i class="fas fa-headset profile-menu-icon"></i>
+                        <span class="profile-menu-text">کمک بگیرید</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                    <div class="profile-menu-item" onclick="showPage('faq')">
+                        <i class="far fa-question-circle profile-menu-icon"></i>
+                        <span class="profile-menu-text">سوالات متداول</span>
+                        <i class="fas fa-chevron-left profile-menu-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="profile-section" style="margin-bottom: 20px;">
+                    <div class="profile-menu-item logout-item" onclick="showLogoutConfirm()">
+                        <i class="fas fa-sign-out-alt profile-menu-icon"></i>
+                        <span class="profile-menu-text">خروج</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Product -->
+        <div id="add-product-page" class="page add-product-page">
+            <div class="add-product-header">
+                <div class="back-btn" onclick="hideAddProduct()"><i class="fas fa-arrow-right"></i></div>
+                <div class="add-product-title">اضافه کردن برای فروش</div>
+            </div>
+            <div class="form-container">
+                <div class="form-group">
+                    <div class="form-input">
+                        <input type="text" placeholder="عنوان" id="product-title" style="border: none; background: transparent; flex: 1;">
+                        <i class="fas fa-heading form-input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="form-input">
+                        <textarea placeholder="توضیحات" id="product-desc" class="form-textarea" style="border: none; background: transparent; flex: 1;"></textarea>
+                        <i class="far fa-file-alt form-input-icon" style="margin-top: 4px;"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="form-input">
+                        <input type="number" placeholder="قیمت" id="product-price" style="border: none; background: transparent; flex: 1;">
+                        <i class="far fa-file-alt form-input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="form-input">
+                        <input type="tel" placeholder="شماره تلفن" id="product-phone" style="border: none; background: transparent; flex: 1;">
+                        <i class="fas fa-phone form-input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="form-input">
+                        <input type="text" placeholder="آدرس" id="product-address" style="border: none; background: transparent; flex: 1;">
+                        <i class="fas fa-map-marker-alt form-input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group" style="position: relative;">
+                    <div class="form-input form-select" onclick="toggleCategoryDropdown()">
+                        <span id="selected-category" style="flex: 1; color: var(--text-light);">دسته اصلی را انتخاب کنید</span>
+                        <i class="fas fa-mountain form-input-icon"></i>
+                    </div>
+                    <i class="fas fa-chevron-down form-select-arrow"></i>
+                    <div class="select-dropdown" id="category-dropdown">
+                        <div class="select-option" onclick="selectCategory('وسایل نقلیه')">وسایل نقلیه</div>
+                        <div class="select-option" onclick="selectCategory('الکترونیک')">الکترونیک</div>
+                        <div class="select-option" onclick="selectCategory('مد و لباس')">مد و لباس</div>
+                        <div class="select-option" onclick="selectCategory('خانه و فرنیچر')">خانه و فرنیچر</div>
+                        <div class="select-option" onclick="selectCategory('کتاب‌ها و تعلیم')">کتاب‌ها و تعلیم</div>
+                        <div class="select-option" onclick="selectCategory('ملکیت')">ملکیت</div>
+                        <div class="select-option" onclick="selectCategory('خوراکه')">خوراکه</div>
+                        <div class="select-option" onclick="selectCategory('حیوانات خانگی')">حیوانات خانگی</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="upload-btn" onclick="triggerImageUpload()">
+                        <i class="fas fa-camera"></i>
+                        <span>اضافه کردن عکس‌ها</span>
+                    </div>
+                    <input type="file" id="image-upload" multiple accept="image/*" style="display: none;">
+                    <div id="image-preview" style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;"></div>
+                </div>
+                <button class="submit-btn" onclick="submitProduct()">ارسال</button>
+            </div>
+        </div>
+
+        <!-- Contact Us -->
+        <div id="contact-page" class="page">
+            <div class="form-container">
+                <h2 class="section-title">تماس با ما</h2>
+                <div class="form-group">
+                    <div class="form-input">
+                        <input type="text" placeholder="نام شما" id="contact-name" style="border: none; background: transparent; flex: 1;">
+                        <i class="fas fa-user form-input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="form-input">
+                        <input type="email" placeholder="ایمیل شما" id="contact-email" style="border: none; background: transparent; flex: 1;">
+                        <i class="fas fa-envelope form-input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="form-input">
+                        <textarea placeholder="پیام شما" id="contact-message" class="form-textarea" style="border: none; background: transparent; flex: 1;"></textarea>
+                        <i class="far fa-comment-dots form-input-icon" style="margin-top: 4px;"></i>
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="submitContact()">ارسال پیام</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- فوتر خاکستری-گگ و کوتاه -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <img src="https://play-lh.googleusercontent.com/wUu7B7Av3OCKElvQKrin4IeWgYCzR8D6EeaX7BOU6symZKpS5J77_iQN_Fgx6pMUqhxJOoV7rmpDcKZbTzgduw=w480-h960-rw" alt="لوگو">
+            <span class="logo-english">Mandawi</span>
+            <span class="footer-logo-text">مندوی</span>
+        </div>
+        <div class="footer-links">
+            <a href="#home" onclick="navigateTo('home')">فروشگاه</a>
+            <a href="#categories" onclick="navigateTo('categories')">دسته‌بندی</a>
+            <a href="#cart" onclick="navigateTo('cart')">سبد خرید</a>
+            <a href="#profile" onclick="navigateTo('profile')">پروفایل</a>
+            <a href="#contact" onclick="navigateTo('contact')">تماس با ما</a>
+            <a href="#" onclick="showPage('help')">کمک</a>
+            <a href="#" onclick="showPage('faq')">سوالات متداول</a>
+        </div>
+        <div class="footer-copy">
+            © 2025 مندوی - تمامی حقوق محفوظ است.
+        </div>
+    </footer>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notification-panel">
+        <div class="notification-header">
+            <span style="font-size: 20px; font-weight: 600;">اعلانات</span>
+            <i class="fas fa-times" style="font-size: 24px; cursor: pointer;" onclick="closeNotifications()"></i>
+        </div>
+        <div class="notification-item">
+            <div class="notification-icon"><i class="fas fa-shopping-cart"></i></div>
+            <div class="notification-content">
+                <div class="notification-text">محصول شما با موفقیت ثبت شد</div>
+                <div class="notification-time">۵ دقیقه پیش</div>
+            </div>
+        </div>
+        <div class="notification-item">
+            <div class="notification-icon"><i class="fas fa-user-plus"></i></div>
+            <div class="notification-content">
+                <div class="notification-text">یک فالوور جدید دارید</div>
+                <div class="notification-time">۱ ساعت پیش</div>
+            </div>
+        </div>
+        <div class="notification-item">
+            <div class="notification-icon"><i class="fas fa-comment"></i></div>
+            <div class="notification-content">
+                <div class="notification-text">پیام جدید از ZainOo Rustami</div>
+                <div class="notification-time">۲ ساعت پیش</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+        <div class="modal" id="modal-content" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js">
+    
+    </script>
+</body>
+</html>
